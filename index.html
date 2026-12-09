@@ -10,11 +10,13 @@
     <meta name="theme-color" content="#2f4fc4" />
     <meta name="color-scheme" content="light" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <!-- GitHub Pages no permite cabeceras HTTP propias: la CSP va aquí -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Ilaria & Teodoro · Nos casamos" />
     <meta property="og:description" content="Abre el sobre: te esperamos el 24 de julio de 2027 en Positano." />
-    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image" content="https://jmmm11.github.io/Boda/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="es_PA" />

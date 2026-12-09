@@ -47,5 +47,5 @@ export const boda = {
 
   // Música de fondo: si pones un archivo en public/musica.mp3 se usa ese.
   // Si no existe, suena una melodía suave generada en el navegador.
-  musica: '/musica.mp3',
+  musica: import.meta.env.BASE_URL + 'musica.mp3',
 }

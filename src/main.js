@@ -23,7 +23,7 @@ const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
 document.body.insertAdjacentHTML('afterbegin', defs)
 $('#env-body').innerHTML = coast({ seed: 11, landmark: 'dome', horizon: 0.44 })
 $('#flap-back').innerHTML = skyBand({ seed: 8, h: 400 })
-$('#ribbon-bow').innerHTML = '<img src="/texturas/lazo.png" alt="" width="600" height="470" decoding="async">'
+$('#ribbon-bow').innerHTML = `<img src="${import.meta.env.BASE_URL}texturas/lazo.png" alt="" width="600" height="470" decoding="async">`
 $('#hero-art').innerHTML = coast({ seed: 27, landmark: 'castle', horizon: 0.5 })
 $('#sky-top').innerHTML = skyBand({ seed: 3 })
 $('#tile-frame').insertAdjacentHTML('afterbegin', tileFrame())
