@@ -1,0 +1,8 @@
+{
+  "name": "Invitación de boda",
+  "short_name": "Boda",
+  "icons": [{ "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }],
+  "theme_color": "#2f4fc4",
+  "background_color": "#f6f2f1",
+  "display": "standalone"
+}

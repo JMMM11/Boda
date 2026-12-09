@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ilaria & Teodoro · Invitación de boda</title>
+    <meta name="description" content="Invitación digital a la boda de Ilaria y Teodoro en Positano. Abre el sobre para ver la fecha, la cuenta regresiva y el programa del día." />
+    <!-- Invitación privada: no queremos que aparezca en Google -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#2f4fc4" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ilaria & Teodoro · Nos casamos" />
+    <meta property="og:description" content="Abre el sobre: te esperamos el 24 de julio de 2027 en Positano." />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="es_PA" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <noscript>
+      <p class="noscript">Activa JavaScript para abrir la invitación.</p>
+    </noscript>
+
+    <!-- Sobre -->
+    <div class="envelope-screen" id="envelope-screen">
+      <button class="envelope" id="envelope" type="button" aria-label="Abrir la invitación">
+        <div class="env-back"></div>
+        <div class="env-card" id="env-card">
+          <span class="env-card-names" id="env-card-names"></span>
+        </div>
+        <div class="env-body" id="env-body"></div>
+        <div class="env-flap" id="env-flap">
+          <div class="flap-front"></div>
+          <div class="flap-back" id="flap-back"></div>
+        </div>
+        <div class="ribbon" id="ribbon">
+          <span class="ribbon-band"></span>
+          <span class="ribbon-bow" id="ribbon-bow"></span>
+        </div>
+      </button>
+      <p class="tap-hint" id="tap-hint">Toca el sobre para abrir</p>
+    </div>
+
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Activar música">
+      <span class="music-knob"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="7" cy="18" r="2.2" fill="currentColor"/><circle cx="17" cy="16" r="2.2" fill="currentColor"/></svg>
+    </button>
+
+    <main class="invite" id="invite" aria-hidden="true">
+      <!-- Tarjeta principal -->
+      <section class="hero" aria-labelledby="names">
+        <div class="hero-art" id="hero-art"></div>
+        <div class="paper hero-card">
+          <h1 id="names" class="names reveal-hero"><span id="bride"></span><em>&amp;</em><span id="groom"></span></h1>
+          <p class="invite-text reveal-hero" id="invite-text"></p>
+          <div class="hero-date reveal-hero">
+            <span id="hero-month"></span>
+            <strong id="hero-day"></strong>
+            <span id="hero-year"></span>
+          </div>
+          <p class="hero-place reveal-hero"><span id="hero-venue"></span><br /><small id="hero-city"></small></p>
+        </div>
+        <p class="scroll-cue">Desliza</p>
+      </section>
+
+      <!-- Cuenta regresiva -->
+      <section class="countdown" aria-labelledby="cd-title">
+        <div class="sky" id="sky-top"></div>
+        <h2 id="cd-title" class="script reveal">Cuenta regresiva</h2>
+        <p class="eyebrow reveal" id="cd-date"></p>
+        <div class="tile-frame reveal" id="tile-frame">
+          <div class="cd-grid" role="timer" aria-live="off">
+            <div class="cd-item cd-days"><strong id="cd-d">0</strong><span>días</span></div>
+            <div class="cd-item"><strong id="cd-h">0</strong><span>horas</span></div>
+            <div class="cd-item"><strong id="cd-m">0</strong><span>minutos</span></div>
+            <div class="cd-item"><strong id="cd-s">0</strong><span>segundos</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nuestra historia -->
+      <section class="story" aria-labelledby="story-title">
+        <div class="sky" id="sky-story"></div>
+        <h2 id="story-title" class="script reveal">Nuestra historia</h2>
+        <div class="story-text" id="story-text"></div>
+        <p class="signature script reveal" id="signature"></p>
+      </section>
+
+      <!-- Celebración -->
+      <section class="celebration" aria-labelledby="cel-title">
+        <div class="fountain-art" id="fountain-art"></div>
+        <div class="cel-card reveal">
+          <div class="frame-holder" id="frame-holder"></div>
+          <h2 id="cel-title" class="script"></h2>
+          <p id="cel-text"></p>
+          <dl class="cel-details">
+            <div><dt>Lugar</dt><dd id="cel-place"></dd></div>
+            <div><dt>Hora</dt><dd id="cel-time"></dd></div>
+            <div><dt>Vestimenta</dt><dd id="cel-dress"></dd></div>
+          </dl>
+          <a class="btn-line" id="map-link" target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+        </div>
+      </section>
+
+      <!-- El día -->
+      <section class="day" aria-labelledby="day-title">
+        <div class="village" id="village"></div>
+        <h2 id="day-title" class="script reveal">El día</h2>
+        <p class="eyebrow reveal" id="day-sub"></p>
+        <p class="day-lead reveal">Un día completo, desde las bebidas al atardecer hasta el último baile.</p>
+        <div class="week reveal" id="week" aria-hidden="true"></div>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+
+      <footer class="footer">
+        <div class="tile-strip" id="tile-strip"></div>
+        <p class="script footer-names" id="footer-names"></p>
+        <button class="btn-solid" id="add-calendar" type="button">Guardar en mi calendario</button>
+        <p class="footer-note">Hecho con cariño para nuestros invitados.</p>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
